@@ -5,8 +5,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
-MODEL_PATH = Path(__file__).parent / "model_data.pickle"
-DATA_PATH = Path(__file__).parent / "train_eda.csv"
+BASE_DIR = Path(__file__).parent
+MODEL_PATH = BASE_DIR / "models" / "model_data.pickle"
+DATA_PATH = BASE_DIR / "data" / "train_eda.csv"
 
 
 @st.cache_resource
@@ -125,8 +126,7 @@ else:
             "Скачать прогнозы",
             data=batch.to_csv(index=False).encode("utf-8"),
             file_name="predictions.csv",
-            mime="text/csv",
-            on_click="ignore",
+            mime="text/csv"
         )
 
 st.header("Веса обученной модели")
